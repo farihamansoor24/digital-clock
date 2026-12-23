@@ -1,27 +1,22 @@
-    
-    setInterval(() => {
-        let date = new Date();
-        let hours = date.getHours();
-        let minutes = date.getMinutes();
-        let seconds = date.getSeconds();
-         hours = hours % 12 || 12;
-        if(hours<10){
-            hours = "0" + hours;
-        }
-        if(minutes<10){
-            minutes = "0" + minutes;
-        }
-        if(seconds<10){
-            seconds = "0" + seconds;
-        }
-        let time = `${hours}:${minutes}:${seconds}`;
-        (hours<12) ? time += " AM" : time += " PM";
-       
-document.getElementById("time").innerText = 
-time;
-        // console.log(`${hours}:${minutes}:${seconds}`);
+function updateClock() {
+  const now = new Date();
+  const rawHours = now.getHours();
+  const period = rawHours >= 12 ? "PM" : "AM";
 
-    }, 1000);
+  const hours = String(rawHours % 12 || 12).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const seconds = String(now.getSeconds()).padStart(2, "0");
 
+  const timeEl = document.getElementById("time");
+  const dateEl = document.getElementById("date");
 
-document.getElementById("date").innerText = new Date().toDateString();
+  if (timeEl) {
+    timeEl.innerText = `${hours}:${minutes}:${seconds} ${period}`;
+  }
+  if (dateEl) {
+    dateEl.innerText = now.toDateString();
+  }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
